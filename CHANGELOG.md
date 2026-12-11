@@ -1,3 +1,7 @@
+## v1.3
+
+- use ruby ABI version and platform instead of full version for cache key
+
 ## v1.2
 
 - introduce "runtime" output for debug

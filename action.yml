@@ -28,7 +28,10 @@ runs:
         given_key="${{ inputs.key }}"
         installer="gem install"
         [ "${{ inputs.document }}" = false ] && installer+=' --no-document'
-        runtime="$( (ruby --version; gem --version; echo -- $installer) | tee /dev/stderr | (md5sum||md5) | awk '{print $1}' )"
+        ruby --version
+        gem --version
+        # ABI version and platform, not affected by patch level updates
+        runtime="$( (ruby -e 'print RbConfig::CONFIG["ruby_version"], " ", RUBY_PLATFORM, "\n"'; echo -- $installer) | tee /dev/stderr | (md5sum||md5) | awk '{print $1}' )"
         key="${given_key:+$given_key-}${runtime}"
         sed 's/^ *//' << END | tee /dev/stderr >> $GITHUB_OUTPUT
             command=$installer
